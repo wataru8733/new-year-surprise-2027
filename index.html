@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คืนข้ามปี 2027 สำหรับคนพิเศษ ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div class="sky-vignette" aria-hidden="true"></div>
+
+  <!-- Draft preview notice -->
+  <div id="draft-banner" class="draft-banner" hidden>
+    <span>👀 โหมดพรีวิวร่างที่แก้ไข (ยังไม่เผยแพร่ออนไลน์)</span>
+    <a href="./admin.html">กลับไปหน้าหลังบ้าน</a>
+  </div>
+
+  <!-- Top Controls -->
+  <header class="top-bar">
+    <button id="music-btn" class="music-pill" type="button" aria-pressed="false" aria-label="เปิดหรือปิดเพลงประกอบ">
+      <span class="music-icon-circle" aria-hidden="true">♪</span>
+      <span class="music-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span id="music-label">Starlight Lullaby</span>
+    </button>
+    <div class="sky-tap-hint">แตะท้องฟ้าเพื่อจุดพลุ ✨</div>
+  </header>
+
+  <!-- Passcode Lock Screen -->
+  <section id="lock-screen" class="lock-screen" aria-label="หน้ากรอกรหัสลับ">
+    <div id="lock-card" class="lock-card">
+      <div class="lock-emblem" aria-hidden="true">✨</div>
+      <h1 id="lock-title" class="lock-title">ความลับสำหรับคนพิเศษ</h1>
+      <p id="lock-hint" class="lock-hint">กรอกรหัสลับของเราเพื่อเปิดเซอร์ไพรส์</p>
+
+      <form id="passcode-form" class="passcode-form" autocomplete="off">
+        <input
+          id="passcode-input"
+          class="passcode-input"
+          type="password"
+          inputmode="text"
+          placeholder="กรอกรหัสลับที่นี่"
+          aria-label="รหัสลับ"
+          required
+        >
+
+        <div id="keypad" class="keypad-grid" role="group" aria-label="แป้นตัวเลข">
+          <button type="button" class="keypad-btn" data-key="1">1</button>
+          <button type="button" class="keypad-btn" data-key="2">2</button>
+          <button type="button" class="keypad-btn" data-key="3">3</button>
+          <button type="button" class="keypad-btn" data-key="4">4</button>
+          <button type="button" class="keypad-btn" data-key="5">5</button>
+          <button type="button" class="keypad-btn" data-key="6">6</button>
+          <button type="button" class="keypad-btn" data-key="7">7</button>
+          <button type="button" class="keypad-btn" data-key="8">8</button>
+          <button type="button" class="keypad-btn" data-key="9">9</button>
+          <button type="button" class="keypad-btn action" data-key="clear">ล้าง</button>
+          <button type="button" class="keypad-btn" data-key="0">0</button>
+          <button type="button" class="keypad-btn action" data-key="back">⌫</button>
+        </div>
+
+        <p id="lock-error" class="lock-error" role="alert" aria-live="polite"></p>
+        <button type="submit" class="btn-gold">เปิดเซอร์ไพรส์ ✨</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Surprise Experience -->
+  <div class="app-layer">
+    <main id="main-content" class="main-content">
+      <section class="hero">
+        <div id="hero-badge" class="hero-badge">✨ สำหรับคนพิเศษ ✨</div>
+        <h1 id="hero-title" class="hero-title">คืนข้ามปี 2027</h1>
+        <p id="hero-subtitle" class="hero-subtitle"></p>
+
+        <!-- Countdown Panel -->
+        <div id="countdown-panel" class="countdown-panel interactive">
+          <p id="countdown-label" class="countdown-label">นับถอยหลังสู่ปี 2027 ไปด้วยกัน</p>
+          <div class="countdown-grid" role="timer" aria-live="off">
+            <div class="time-box">
+              <span id="cd-days" class="time-value">00</span>
+              <span class="time-unit">วัน</span>
+            </div>
+            <div class="time-box">
+              <span id="cd-hours" class="time-value">00</span>
+              <span class="time-unit">ชั่วโมง</span>
+            </div>
+            <div class="time-box">
+              <span id="cd-mins" class="time-value">00</span>
+              <span class="time-unit">นาที</span>
+            </div>
+            <div class="time-box">
+              <span id="cd-secs" class="time-value">00</span>
+              <span class="time-unit">วินาที</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Midnight Finale Card -->
+        <div id="midnight-card" class="midnight-card interactive">
+          <h2 id="midnight-heading" class="midnight-year">Happy New Year 2027</h2>
+          <p id="midnight-message" class="midnight-msg"></p>
+        </div>
+
+        <div class="hero-actions">
+          <button id="launch-firework-btn" class="btn-gold" type="button">🎆 จุดพลุฉลอง</button>
+          <button id="preview-midnight-btn" class="btn-ghost" type="button">🎆 ทดลองดูตอนเที่ยงคืน</button>
+        </div>
+      </section>
+
+      <!-- Love Letters Section -->
+      <section aria-labelledby="letters-section-title">
+        <div class="section-header">
+          <span class="section-kicker">Love Letters</span>
+          <h2 id="letters-section-title" class="section-title">จดหมายถึงเธอ</h2>
+          <p class="section-desc">แตะเปิดทีละซองนะ มีความในใจซ่อนอยู่ในทุกใบเลย 💛</p>
+        </div>
+
+        <div id="envelopes-grid" class="envelopes-grid"></div>
+      </section>
+
+      <footer class="site-footer">
+        <span id="footer-credit">ทำด้วยความตั้งใจ 💛</span>
+        <a class="admin-link" href="./admin.html">⚙ จัดการเนื้อหา (Admin)</a>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Native <dialog> Modal for Reading a Letter -->
+  <dialog id="letter-dialog" class="letter-dialog" closedby="any" aria-labelledby="letter-title">
+    <div class="letter-sheet">
+      <button id="letter-close-btn" class="letter-close-btn" type="button" aria-label="ปิดจดหมาย">✕</button>
+      <div id="letter-date" class="letter-meta-date"></div>
+      <h1 id="letter-title" class="letter-heading"></h1>
+      <figure id="letter-photo-frame" class="letter-photo-frame" hidden>
+        <img id="letter-photo" alt="">
+      </figure>
+      <div id="letter-body" class="letter-body"></div>
+      <div id="letter-signature" class="letter-signature"></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

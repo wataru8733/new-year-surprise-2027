@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หน้าหลังบ้าน (Admin) — เว็บเซอร์ไพรส์ปีใหม่ 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <div class="admin-brand">
+        <span aria-hidden="true">✨</span>
+        <h1>จัดการเว็บเซอร์ไพรส์ปีใหม่ 2027</h1>
+      </div>
+      <div class="header-actions">
+        <a class="btn" href="./index.html">← กลับหน้าเว็บจริง</a>
+        <button id="preview-btn" class="btn" type="button">👀 พรีวิวที่แก้ทันที</button>
+        <button id="download-btn" class="btn btn-primary" type="button">⬇ ดาวน์โหลด surprise.json</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <!-- Section 1: General Info -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">1. ข้อมูลทั่วไป & ข้อความฉลองเที่ยงคืน</h2>
+          <p class="card-desc">ปรับชื่อเล่น หัวข้อหน้าแรก และคำอวยพรใหญ่ตอนนับถอยหลังครบ 00:00</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="partnerName">ชื่อเล่นแฟน</label>
+          <input id="partnerName" type="text" placeholder="เช่น ที่รัก / น้องมิ้น">
+        </div>
+        <div class="field">
+          <label for="senderName">ชื่อเล่นเรา (ผู้ส่ง)</label>
+          <input id="senderName" type="text" placeholder="เช่น เค้าเอง / พี่บอส">
+        </div>
+        <div class="field full">
+          <label for="siteTitle">หัวข้อหลักหน้าแรก</label>
+          <input id="siteTitle" type="text" placeholder="คืนข้ามปี 2027 สำหรับคนพิเศษ ✨">
+        </div>
+        <div class="field full">
+          <label for="subtitle">ข้อความโปรยใต้หัวข้อ</label>
+          <input id="subtitle" type="text" placeholder="ขอบคุณที่อยู่ข้างกันมาตลอดทั้งปีนะ">
+        </div>
+        <div class="field full">
+          <label for="midnightHeading">หัวข้อตอนเที่ยงคืน</label>
+          <input id="midnightHeading" type="text" placeholder="Happy New Year 2027">
+        </div>
+        <div class="field full">
+          <label for="midnightMessage">ข้อความอวยพรตอนเที่ยงคืน</label>
+          <textarea id="midnightMessage" placeholder="สวัสดีปีใหม่นะ..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Passcode & Countdown -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">2. รหัสลับเข้าเว็บ & เวลาเคาท์ดาวน์</h2>
+          <p class="card-desc">ตั้งรหัสลับน่ารักๆ (ตัวเลขจะแสดงแป้นกดอัตโนมัติ) และเวลาเป้าหมายในโซนเวลาไทย (GMT+7)</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field full">
+          <label class="checkbox-row">
+            <input id="passcodeEnabled" type="checkbox">
+            <span>เปิดใช้งานหน้าล็อกรหัสลับก่อนเข้าเว็บ</span>
+          </label>
+        </div>
+        <div class="field">
+          <label for="passcodeCode">รหัสลับ (เช่น 1402 หรือชื่อเล่น)</label>
+          <input id="passcodeCode" type="text" placeholder="2027">
+        </div>
+        <div class="field">
+          <label for="passcodeTitle">หัวข้อหน้าล็อก</label>
+          <input id="passcodeTitle" type="text" placeholder="ความลับสำหรับคนพิเศษ">
+        </div>
+        <div class="field full">
+          <label for="passcodeHint">คำใบ้รหัสลับ</label>
+          <input id="passcodeHint" type="text" placeholder="คำใบ้: วันครบรอบของเรา (เช่น 1402)">
+        </div>
+        <div class="field full">
+          <label for="passcodeWrong">ข้อความเมื่อกรอกรหัสผิด</label>
+          <input id="passcodeWrong" type="text" placeholder="รหัสยังไม่ถูกน้า ลองนึกดูอีกทีสิ 💛">
+        </div>
+        <div class="field">
+          <label for="countdownTarget">วันและเวลาเคาท์ดาวน์ (เวลาไทย GMT+7)</label>
+          <input id="countdownTarget" type="datetime-local">
+        </div>
+        <div class="field">
+          <label for="countdownLabel">ข้อความบนกล่องเคาท์ดาวน์</label>
+          <input id="countdownLabel" type="text" placeholder="นับถอยหลังสู่ปี 2027 ไปด้วยกัน">
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Music -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">3. เพลงประกอบ</h2>
+          <p class="card-desc">ใช้เพลงกล่องดนตรีโรแมนติกในตัว (เปิดได้ทันทีไม่มีลิงก์เสีย) หรือวางลิงก์ไฟล์ MP3 ของคุณเอง</p>
+        </div>
+        <button id="test-music-btn" class="btn btn-sm" type="button">♪ ทดลองฟังเพลง</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="musicMode">รูปแบบเพลง</label>
+          <select id="musicMode">
+            <option value="builtin">เพลงกล่องดนตรีในตัว (แนะนำ)</option>
+            <option value="custom">ลิงก์ไฟล์เสียง MP3 เอง</option>
+          </select>
+        </div>
+        <div class="field" id="builtinTrackWrap">
+          <label for="builtinTrack">เลือกทำนองเพลง</label>
+          <select id="builtinTrack"></select>
+        </div>
+        <div class="field" id="customUrlWrap" hidden>
+          <label for="customUrl">ลิงก์ไฟล์ MP3 (HTTPS)</label>
+          <input id="customUrl" type="url" placeholder="https://example.com/our-song.mp3">
+        </div>
+        <div class="field" id="customTitleWrap" hidden>
+          <label for="customTitle">ชื่อเพลงที่จะแสดง</label>
+          <input id="customTitle" type="text" placeholder="เพลงของเรา">
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Love Letters -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">4. จดหมายรัก / การ์ดอวยพร (เปิดซองทีละใบ)</h2>
+          <p class="card-desc">เพิ่มซองจดหมาย อัปโหลดรูปคู่ (ย่อขนาดอัตโนมัติ) หรือตั้งล็อกให้เปิดได้ตอนเที่ยงคืน</p>
+        </div>
+        <button id="add-letter-btn" class="btn btn-primary btn-sm" type="button">+ เพิ่มซองจดหมาย</button>
+      </div>
+
+      <div id="letters-list" class="letters-list"></div>
+    </section>
+
+    <!-- Section 5: Publish to GitHub -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">5. เผยแพร่ขึ้นเว็บออนไลน์ (GitHub Pages)</h2>
+          <p class="card-desc">เลือกได้ 2 วิธี: บันทึกตรงขึ้น GitHub ในคลิกเดียว หรือดาวน์โหลดไฟล์ไปอัปโหลดทับเอง</p>
+        </div>
+      </div>
+
+      <div class="publish-grid">
+        <div class="publish-box">
+          <h3>🚀 วิธีที่ 1: บันทึกขึ้น GitHub อัตโนมัติ (1 คลิก)</h3>
+          <div class="field">
+            <label for="ghRepo">GitHub Repository (owner/repo)</label>
+            <input id="ghRepo" type="text" value="wataru8733/new-year-surprise-2027">
+          </div>
+          <div class="field">
+            <label for="ghToken">GitHub Personal Access Token (เก็บไว้เฉพาะในเครื่องคุณ)</label>
+            <input id="ghToken" type="password" placeholder="ghp_... หรือ github_pat_...">
+            <p class="help-text">สร้าง Fine-grained Token ที่มีสิทธิ์ <strong>Contents: Read & Write</strong> เฉพาะ Repo นี้</p>
+          </div>
+          <button id="publish-gh-btn" class="btn btn-primary" type="button">🚀 บันทึกขึ้นเว็บออนไลน์ทันที</button>
+          <div id="gh-status" class="status-msg" role="status"></div>
+        </div>
+
+        <div class="publish-box">
+          <h3>📁 วิธีที่ 2: ดาวน์โหลด / นำเข้าไฟล์ JSON</h3>
+          <p class="help-text">
+            กดดาวน์โหลดไฟล์ <code>surprise.json</code> แล้วเปิด GitHub Repo → โฟลเดอร์ <code>data/</code> → อัปโหลดทับไฟล์เดิม เว็บออนไลน์จะอัปเดตภายใน ~30 วินาที
+          </p>
+          <button id="download-btn-2" class="btn" type="button">⬇ ดาวน์โหลด surprise.json</button>
+          <label class="btn" for="import-json-input" style="cursor:pointer;">⬆ นำเข้าไฟล์ surprise.json เดิม</label>
+          <input id="import-json-input" type="file" accept="application/json" hidden>
+          <button id="reset-live-btn" class="btn btn-danger btn-sm" type="button">↺ รีเซ็ตกลับเป็นข้อมูลล่าสุดบนเว็บ</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>
