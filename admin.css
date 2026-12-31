@@ -1,12 +1,12 @@
 :root {
-  --bg: #070b1a;
-  --panel: #101733;
-  --panel-soft: #161f42;
-  --border: rgba(230, 190, 108, 0.24);
-  --gold-bright: #f8e3a3;
-  --gold: #e6be6c;
-  --text: #f5f3ec;
-  --muted: #aeb6d0;
+  --bg: #05110d;
+  --panel: #0c2219;
+  --panel-soft: #133528;
+  --border: rgba(140, 201, 163, 0.26);
+  --gold-bright: #d7f2df;
+  --gold: #8cc9a3;
+  --text: #f2f8f3;
+  --muted: #aac4b4;
   --danger: #f08a8a;
   --success: #8be0b8;
   --font: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -22,7 +22,7 @@ body {
   margin: 0;
   min-height: 100dvh;
   font-family: var(--font);
-  background: radial-gradient(ellipse at top, #152047 0%, var(--bg) 55%);
+  background: radial-gradient(ellipse at top, #174030 0%, var(--bg) 55%);
   color: var(--text);
   padding-bottom: 100px;
 }

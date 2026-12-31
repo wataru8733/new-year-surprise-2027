@@ -36,20 +36,20 @@
 
       <div class="form-grid">
         <div class="field">
-          <label for="partnerName">ชื่อเล่นแฟน</label>
-          <input id="partnerName" type="text" placeholder="เช่น ที่รัก / น้องมิ้น">
+          <label for="partnerName">ชื่อเล่นผู้รับ</label>
+          <input id="partnerName" type="text" placeholder="เช่น คนพิเศษ / ชื่อเล่น">
         </div>
         <div class="field">
           <label for="senderName">ชื่อเล่นเรา (ผู้ส่ง)</label>
-          <input id="senderName" type="text" placeholder="เช่น เค้าเอง / พี่บอส">
+          <input id="senderName" type="text" placeholder="เช่น เราเอง / ชื่อเล่นเรา">
         </div>
         <div class="field full">
           <label for="siteTitle">หัวข้อหลักหน้าแรก</label>
-          <input id="siteTitle" type="text" placeholder="คืนข้ามปี 2027 สำหรับคนพิเศษ ✨">
+          <input id="siteTitle" type="text" placeholder="คืนข้ามปี 2027 ใต้แสงดาว 🌿✨">
         </div>
         <div class="field full">
           <label for="subtitle">ข้อความโปรยใต้หัวข้อ</label>
-          <input id="subtitle" type="text" placeholder="ขอบคุณที่อยู่ข้างกันมาตลอดทั้งปีนะ">
+          <input id="subtitle" type="text" placeholder="ขอบคุณสำหรับเรื่องราวดีๆ ตลอดปีที่ผ่านมานะ">
         </div>
         <div class="field full">
           <label for="midnightHeading">หัวข้อตอนเที่ยงคืน</label>
@@ -79,20 +79,20 @@
           </label>
         </div>
         <div class="field">
-          <label for="passcodeCode">รหัสลับ (เช่น 1402 หรือชื่อเล่น)</label>
+          <label for="passcodeCode">รหัสลับ (เช่น 2027 หรือชื่อเล่น)</label>
           <input id="passcodeCode" type="text" placeholder="2027">
         </div>
         <div class="field">
           <label for="passcodeTitle">หัวข้อหน้าล็อก</label>
-          <input id="passcodeTitle" type="text" placeholder="ความลับสำหรับคนพิเศษ">
+          <input id="passcodeTitle" type="text" placeholder="การ์ดเล็กๆ สำหรับคืนข้ามปี">
         </div>
         <div class="field full">
           <label for="passcodeHint">คำใบ้รหัสลับ</label>
-          <input id="passcodeHint" type="text" placeholder="คำใบ้: วันครบรอบของเรา (เช่น 1402)">
+          <input id="passcodeHint" type="text" placeholder="คำใบ้: ปีใหม่ที่กำลังจะมาถึง (ลองใส่ 2027)">
         </div>
         <div class="field full">
           <label for="passcodeWrong">ข้อความเมื่อกรอกรหัสผิด</label>
-          <input id="passcodeWrong" type="text" placeholder="รหัสยังไม่ถูกน้า ลองนึกดูอีกทีสิ 💛">
+          <input id="passcodeWrong" type="text" placeholder="รหัสยังไม่ถูกน้า ลองดูคำใบ้อีกทีนะ 🌿">
         </div>
         <div class="field">
           <label for="countdownTarget">วันและเวลาเคาท์ดาวน์ (เวลาไทย GMT+7)</label>
@@ -100,7 +100,7 @@
         </div>
         <div class="field">
           <label for="countdownLabel">ข้อความบนกล่องเคาท์ดาวน์</label>
-          <input id="countdownLabel" type="text" placeholder="นับถอยหลังสู่ปี 2027 ไปด้วยกัน">
+          <input id="countdownLabel" type="text" placeholder="นับถอยหลังสู่ปี 2027">
         </div>
       </div>
     </section>
@@ -110,7 +110,7 @@
       <div class="card-header">
         <div>
           <h2 class="card-title">3. เพลงประกอบ</h2>
-          <p class="card-desc">ใช้เพลงกล่องดนตรีโรแมนติกในตัว (เปิดได้ทันทีไม่มีลิงก์เสีย) หรือวางลิงก์ไฟล์ MP3 ของคุณเอง</p>
+          <p class="card-desc">ใช้เพลงกล่องดนตรีในตัว (เปิดได้ทันทีไม่มีลิงก์เสีย) หรือวางลิงก์ไฟล์ MP3 ของคุณเอง</p>
         </div>
         <button id="test-music-btn" class="btn btn-sm" type="button">♪ ทดลองฟังเพลง</button>
       </div>
@@ -129,23 +129,23 @@
         </div>
         <div class="field" id="customUrlWrap" hidden>
           <label for="customUrl">ลิงก์ไฟล์ MP3 (HTTPS)</label>
-          <input id="customUrl" type="url" placeholder="https://example.com/our-song.mp3">
+          <input id="customUrl" type="url" placeholder="https://example.com/song.mp3">
         </div>
         <div class="field" id="customTitleWrap" hidden>
           <label for="customTitle">ชื่อเพลงที่จะแสดง</label>
-          <input id="customTitle" type="text" placeholder="เพลงของเรา">
+          <input id="customTitle" type="text" placeholder="เพลงบรรเลง">
         </div>
       </div>
     </section>
 
-    <!-- Section 4: Love Letters -->
+    <!-- Section 4: Notes & Cards -->
     <section class="card">
       <div class="card-header">
         <div>
-          <h2 class="card-title">4. จดหมายรัก / การ์ดอวยพร (เปิดซองทีละใบ)</h2>
-          <p class="card-desc">เพิ่มซองจดหมาย อัปโหลดรูปคู่ (ย่อขนาดอัตโนมัติ) หรือตั้งล็อกให้เปิดได้ตอนเที่ยงคืน</p>
+          <h2 class="card-title">4. ซองข้อความ / การ์ดอวยพร (เปิดทีละใบ)</h2>
+          <p class="card-desc">เพิ่มซองข้อความ อัปโหลดรูปภาพ (ย่อขนาดอัตโนมัติ) หรือตั้งล็อกให้เปิดได้ตอนเที่ยงคืน</p>
         </div>
-        <button id="add-letter-btn" class="btn btn-primary btn-sm" type="button">+ เพิ่มซองจดหมาย</button>
+        <button id="add-letter-btn" class="btn btn-primary btn-sm" type="button">+ เพิ่มซองใหม่</button>
       </div>
 
       <div id="letters-list" class="letters-list"></div>

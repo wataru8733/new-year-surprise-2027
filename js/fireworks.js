@@ -14,10 +14,10 @@ export class NightSkyEngine {
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     this.palettes = [
-      ['#fff6d1', '#f8d878', '#e6b14c', '#d4902c'], // Champagne Gold
-      ['#fff0eb', '#f5c2b0', '#eb9b88', '#e6be6c'], // Rose Gold
-      ['#ffffff', '#ffe9a8', '#ffd166', '#fca311'], // Warm Sparkler
-      ['#f4f7ff', '#d6e4ff', '#f8e3a3', '#e6be6c'], // Starlight Silver-Gold
+      ['#f3fce9', '#b8e8c8', '#74c69d', '#40916c'], // Forest Emerald & Mint
+      ['#fffbe6', '#f5e49c', '#e2c76b', '#b8d8ba'], // Firefly Warm Gold
+      ['#f0fdf4', '#bbf7d0', '#86efac', '#fef08a'], // Meadow Sparkle
+      ['#ffffff', '#e2f5ea', '#d8f3dc', '#f1df98'], // Starlight & Mist
     ];
 
     this.resize();
@@ -124,7 +124,7 @@ export class NightSkyEngine {
       vy: (dy / dist) * speed,
       targetY: clampedTargetY,
       trail: [],
-      heart: allowHeart && Math.random() < 0.35,
+      heart: false,
     });
   }
 

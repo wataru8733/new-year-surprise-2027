@@ -276,10 +276,10 @@ function renderEnvelopes() {
       <div class="envelope-visual" aria-hidden="true">
         <div class="envelope-body"></div>
         <div class="envelope-flap"></div>
-        <div class="wax-seal">${isLocked ? '🔒' : '💛'}</div>
+        <div class="wax-seal">${isLocked ? '🔒' : '🌿'}</div>
       </div>
       <div class="envelope-label">${escapeHtml(letter.label || `ซองที่ 0${idx + 1}`)}</div>
-      <h3 class="envelope-title">${escapeHtml(letter.title || 'จดหมายถึงเธอ')}</h3>
+      <h3 class="envelope-title">${escapeHtml(letter.title || 'ข้อความถึงเธอ')}</h3>
       <span class="envelope-status">${statusText}</span>
     `;
 
@@ -358,14 +358,14 @@ async function init() {
     return;
   }
 
-  document.title = appData.meta?.siteTitle || 'Happy New Year 2027 ✨';
-  heroBadge.textContent = `✨ สำหรับ ${appData.meta?.partnerName || 'คนพิเศษ'} ✨`;
+  document.title = appData.meta?.siteTitle || 'Happy New Year 2027 🌿';
+  heroBadge.textContent = `🌿 สำหรับ ${appData.meta?.partnerName || 'คนพิเศษ'} 🌿`;
   heroTitle.textContent = appData.meta?.siteTitle || 'คืนข้ามปี 2027';
   heroSubtitle.textContent = appData.meta?.subtitle || '';
-  countdownLabel.textContent = appData.countdown?.label || 'นับถอยหลังสู่ปีใหม่ 2027';
+  countdownLabel.textContent = appData.countdown?.label || 'นับถอยหลังสู่ปี 2027';
   midnightHeading.textContent = appData.meta?.midnightHeading || 'Happy New Year 2027';
   midnightMessage.textContent = appData.meta?.midnightMessage || '';
-  footerCredit.textContent = `ทำด้วยความตั้งใจจาก ${appData.meta?.senderName || 'เค้าเอง'} 💛`;
+  footerCredit.textContent = `ทำด้วยความตั้งใจจาก ${appData.meta?.senderName || 'เราเอง'} 🌿`;
 
   music.configure(appData.music);
   updateMusicUi();

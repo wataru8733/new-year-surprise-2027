@@ -195,12 +195,12 @@ function renderLettersEditor() {
           <input type="text" data-field="title" value="${escapeAttr(letter.title || '')}" placeholder="เช่น ขอบคุณสำหรับปี 2026 นะ">
         </div>
         <div class="field full">
-          <label>เนื้อความในจดหมาย</label>
-          <textarea data-field="body" placeholder="เขียนความในใจถึงแฟนที่นี่...">${escapeHtml(letter.body || '')}</textarea>
+          <label>เนื้อความในซอง</label>
+          <textarea data-field="body" placeholder="เขียนข้อความดีๆ ที่นี่...">${escapeHtml(letter.body || '')}</textarea>
         </div>
         <div class="field">
           <label>ลงท้าย (ลายเซ็น)</label>
-          <input type="text" data-field="signature" value="${escapeAttr(letter.signature || '')}" placeholder="เช่น รักเธอที่สุด">
+          <input type="text" data-field="signature" value="${escapeAttr(letter.signature || '')}" placeholder="เช่น ด้วยความปรารถนาดี">
         </div>
         <div class="field" style="justify-content:center;">
           <label class="checkbox-row">
@@ -425,12 +425,12 @@ async function init() {
     state.letters.push({
       id: `letter-${Date.now()}`,
       label: `ซองที่ ${String(n).padStart(2, '0')}`,
-      title: 'จดหมายใบใหม่ถึงเธอ 💛',
+      title: 'ข้อความใหม่ถึงเธอ 🌿',
       date: 'ปีใหม่ 2027',
       unlockAtMidnight: false,
       image: '',
-      body: 'เขียนข้อความหวานๆ ที่นี่...',
-      signature: state.meta?.senderName || 'รักนะ',
+      body: 'เขียนข้อความดีๆ ที่นี่...',
+      signature: state.meta?.senderName || 'ด้วยความปรารถนาดี',
     });
     collectStateFromForm();
     renderLettersEditor();
