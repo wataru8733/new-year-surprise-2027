@@ -8,6 +8,7 @@ const sky = new NightSkyEngine(document.getElementById('sky-canvas'));
 const music = new RomanticMusicPlayer();
 
 let appData = null;
+let isPreviewMode = false;
 let isMidnightReached = false;
 let isPreviewMidnight = false;
 let countdownTimer = null;
@@ -42,7 +43,7 @@ const midnightMessage = document.getElementById('midnight-message');
 const previewMidnightBtn = document.getElementById('preview-midnight-btn');
 const launchFireworkBtn = document.getElementById('launch-firework-btn');
 const musicBtn = document.getElementById('music-btn');
-const musicLabel = document.getElementById('music-label');
+const musicIcon = document.getElementById('music-icon');
 const envelopesGrid = document.getElementById('envelopes-grid');
 const footerCredit = document.getElementById('footer-credit');
 const toastEl = document.getElementById('toast');
@@ -129,10 +130,12 @@ function showToast(message) {
 async function loadData() {
   const params = new URLSearchParams(window.location.search);
   if (params.get('preview') === '1') {
+    isPreviewMode = true;
     const rawDraft = localStorage.getItem(DRAFT_STORAGE_KEY);
     if (rawDraft) {
       try {
         draftBanner.hidden = false;
+        previewMidnightBtn.hidden = false;
         return JSON.parse(rawDraft);
       } catch {
         // fall through to live JSON
@@ -146,7 +149,7 @@ async function loadData() {
 }
 
 function updateMusicUi() {
-  musicLabel.textContent = music.getTrackLabel();
+  musicIcon.textContent = music.isPlaying ? '♪' : '🔇';
   musicBtn.classList.toggle('playing', music.isPlaying);
   musicBtn.setAttribute('aria-pressed', String(music.isPlaying));
 }
@@ -172,7 +175,7 @@ function renderMidnightState() {
   midnightCard.classList.toggle('active', celebrate);
   sky.setCelebrationMode(celebrate);
 
-  if (isMidnightReached) {
+  if (isMidnightReached || !isPreviewMode) {
     previewMidnightBtn.hidden = true;
   } else {
     previewMidnightBtn.hidden = false;
@@ -223,7 +226,7 @@ function startCountdown() {
 function openLetter(letter) {
   const canOpen = !letter.unlockAtMidnight || isMidnightReached || isPreviewMidnight;
   if (!canOpen) {
-    showToast('ซองนี้จะปลดล็อกตอนเที่ยงคืนน้า (หรือกดปุ่ม "ทดลองดูตอนเที่ยงคืน" ด้านบนได้) ✨');
+    showToast('ซองนี้จะปลดล็อกตอนเที่ยงคืนน้า รออีกนิดนะ 🌿✨');
     return;
   }
 
